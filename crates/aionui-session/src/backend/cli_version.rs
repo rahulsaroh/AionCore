@@ -38,12 +38,12 @@ use crate::event::{LocalizedText, NoticeLevel};
 /// 0.147.0 and leaves it unverified rather than a floor anyone can install into.
 pub const VERIFIED_CLAUDE_VERSION: &str = "2.1.287";
 pub const VERIFIED_CODEX_VERSION: &str = "0.151.0";
-pub const VERIFIED_AGY_VERSION: &str = "1.5.8";
+pub const VERIFIED_AGY_VERSION: &str = "1.5.30";
 
 /// Minimum `agy` CLI version whose native `agy acp` stdio server satisfies
 /// AionCore's session/model/cancel/permission contracts.
 ///
-/// Primary-source evidence (`agy changelog` on `agy 1.5.8`):
+/// Primary-source evidence (`agy changelog` on `agy 1.5.8`; `agy 1.5.30` re-verified 2026-12-16 for the Shiraj Agent fork):
 /// - `1.5.0`: added `agy acp` (ACP over stdio, `session/resume` without history
 ///   replay, `thought_level` config option, prompt steering, image/resource blocks).
 /// - `1.5.1`: exposed all account models to every ACP client (previously non-Gemini
@@ -501,16 +501,16 @@ mod tests {
         // The literal the other two CLIs already pin, which agy was missing: a
         // user on exactly the verified release is told nothing, and a bump that
         // lands without re-verifying against that exact binary breaks here.
-        assert_eq!(classify("1.5.8", VERIFIED_AGY_VERSION), VersionVerdict::Verified);
-        assert!(drift_notice("agy", "1.5.8", VERIFIED_AGY_VERSION).is_none());
+        assert_eq!(classify("1.5.30", VERIFIED_AGY_VERSION), VersionVerdict::Verified);
+        assert!(drift_notice("agy", "1.5.30", VERIFIED_AGY_VERSION).is_none());
 
         // agy prints a bare version, so the older/newer paths are worth pinning
         // on that exact shape rather than only on a decorated one.
-        // 1.1.29 is OLDER than 1.5.8: the minor component decides, and a
+        // 1.1.29 is OLDER than 1.5.30: the minor component decides, and a
         // lexical compare would get multi-digit components backwards.
         assert_eq!(classify("1.1.29", VERIFIED_AGY_VERSION), VersionVerdict::Older);
         assert_eq!(classify("1.5.7", VERIFIED_AGY_VERSION), VersionVerdict::Older);
-        assert_eq!(classify("1.5.9", VERIFIED_AGY_VERSION), VersionVerdict::Newer);
+        assert_eq!(classify("1.5.31", VERIFIED_AGY_VERSION), VersionVerdict::Newer);
     }
 
     #[test]
